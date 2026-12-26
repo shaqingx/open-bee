@@ -1,0 +1,61 @@
+# OS & editor junk
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info/
+.venv/
+.venv-vad/
+venv/
+
+# Local personal configuration & secrets (NEVER commit)
+.env
+.env.local
+device_secrets.json
+ios/BeeRecorder/BeeRecorder/device_secrets.json
+ios/BeeRecorder/Local.xcconfig
+android/BeeRecorder/app/src/main/assets/device_secrets.json
+android/BeeRecorder/local.properties
+memo_routes.local.json
+asr_glossary.local.json
+prompts/*.local.txt
+*.local.command
+scripts/*.local.sh
+
+# Captured device traffic, recordings, transcripts & voice profiles
+base.apk
+split_config.*.apk
+*.btsnoop_hci.log
+*.btsnoop
+bugreport*.zip
+captured_audio.aac
+captured_audio_*.aac
+captured_audio_raw_decrypted.bin
+captured_audio_*_raw_decrypted.bin
+captured_audio_transcript.txt
+captured_audio_labeled_transcript.txt
+captured_audio_windowed_tags.txt
+speaker_profiles.json
+
+# iOS build artifacts & user-specific Xcode state
+ios/BeeRecorder/build/
+ios/**/DerivedData/
+ios/**/*.xcodeproj/xcuserdata/
+ios/**/*.xcodeproj/project.xcworkspace/xcuserdata/
+ios/**/*.xcworkspace/xcuserdata/
+
+# Android build artifacts & Gradle caches
+android/BeeRecorder/.gradle/
+android/BeeRecorder/.kotlin/
+android/BeeRecorder/build/
+android/BeeRecorder/app/build/
+android/BeeRecorder/*.iml
+android/BeeRecorder/app/*.iml

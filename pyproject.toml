@@ -1,0 +1,37 @@
+[project]
+name = "open-bee"
+version = "0.1.0"
+description = "Open-source local-only iOS/Android companion, LAN sync server, and BLE control toolkit for Bee wearables"
+readme = "README.md"
+authors = [
+    { name = "Open-Bee Contributors" },
+    { name = "Jason K. Mills" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "av==16.1.0",
+    "bleak>=3.0.2",
+    "cryptography>=50.0.2",
+    "fastapi>=0.143.2",
+    "faster-whisper>=1.2.1",
+    "panns-inference>=0.1.1",
+    "pyannote-audio>=4.0.7",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.optional-dependencies]
+vad = [
+    "numpy>=1.26.0",
+    "silero-vad-lite>=0.1.2",
+]
+mdns = [
+    "zeroconf>=0.136.0",
+]
+
+[project.scripts]
+bee-control = "bee_control:main"
+bee-control-ui = "bee_control.webapp:run"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"

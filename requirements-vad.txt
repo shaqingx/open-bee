@@ -1,0 +1,6 @@
+# Optional local Silero VAD silence compaction dependencies for `vad_compact.py`.
+# Install in a dedicated virtualenv:
+#   python3 -m venv .venv-vad
+#   ./.venv-vad/bin/pip install -r requirements-vad.txt
+numpy>=1.26.0
+silero-vad-lite>=0.1.2
