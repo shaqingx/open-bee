@@ -14,16 +14,29 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "1.4"
+        versionName = "0.1.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
     }
 
+    signingConfigs {
+        val ksPath = System.getenv("OPENBEE_KEYSTORE_PATH")
+        if (!ksPath.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("OPENBEE_KEYSTORE_PASS") ?: ""
+                keyAlias = System.getenv("OPENBEE_KEY_ALIAS") ?: "openbee"
+                keyPassword = System.getenv("OPENBEE_KEY_PASS") ?: storePassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

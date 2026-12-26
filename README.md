@@ -68,8 +68,8 @@ Bee 硬件的实时音频流使用一机一密的 `SKV1` 密钥加密，该密�
 
 ### 第 2 步：安装手机 App 并导入密钥
 
-#### Android（推荐，直接装 APK 或命令行一键编译）
-- **方式 A**：直接安装编译好的 APK。
+#### Android（推荐，直接下载 APK 安装，免编译）
+- **方式 A（直接安装）**：前往右侧 [Releases 页面](https://github.com/shaqingx/open-bee/releases) 下载最新 `OpenBee-v*-android-arm64.apk`，传到手机直接安装即可（无需 Android Studio）。
 - **方式 B（自行编译）**：需 JDK 17 与 Android SDK：
   ```bash
   cd android/BeeRecorder
@@ -79,10 +79,15 @@ Bee 硬件的实时音频流使用一机一密的 `SKV1` 密钥加密，该密�
   # 生成的 APK 位于 app/build/outputs/apk/debug/app-debug.apk
   ```
 
-#### iOS（Xcode 16+，支持免费 Apple ID 个人签名）
-1. 用 Xcode 打开 `ios/BeeRecorder/BeeRecorder.xcodeproj`。
-2. 在 **Signing & Capabilities** 中选择你的 Apple Developer Team，并将 **Bundle Identifier** 改成唯一值（例如 `com.yourname.openbee`）。
-3. 连接 iPhone 点击 Run 安装（无需往源码里放 `device_secrets.json`，也不会依赖 iCloud 权限）。
+#### iOS（支持免 Xcode 侧载安装，或 Xcode 源码自编译）
+- **方式 A（免 Xcode，Windows / Mac 通用侧载）**：
+  1. 前往 [Releases 页面](https://github.com/shaqingx/open-bee/releases) 下载最新无签名包 `OpenBee-v*-ios-unsigned.ipa`。
+  2. 使用 [SideStore](https://sidestore.io/)、[AltStore](https://altstore.io/) 或 [Sideloadly](https://sideloadly.io/)（用自己的免费 Apple ID 签名，零成本；TrollStore 用户可直接永久免签安装）装进 iPhone。
+  3. 首次安装后在 iPhone「设置 → 通用 → VPN 与设备管理」里信任自己的开发者证书即可打开。
+- **方式 B（Mac + Xcode 16+ 源码自编译）**：
+  1. 用 Xcode 打开 `ios/BeeRecorder/BeeRecorder.xcodeproj`。
+  2. 在 **Signing & Capabilities** 中选择你的 Apple Developer Team，并将 **Bundle Identifier** 改成唯一值（例如 `com.yourname.openbee`）。
+  3. 连接 iPhone 点击 Run 安装（无需往源码里放 `device_secrets.json`，也不会依赖 iCloud 权限）。
 
 #### 在 App 内导入密钥并绑定手环
 1. 首次打开 App，点击首页的 **「导入设备密钥」**（后续也可在「设置 → 硬件与连接 → 设备密钥」里更新）。
