@@ -1,7 +1,7 @@
 [project]
 name = "open-bee"
 version = "0.1.0"
-description = "Open-source local-only iOS/Android companion, LAN sync server, and BLE control toolkit for Bee wearables"
+description = "Open-source local-only iOS/Android companion, LAN sync server, and BLE control toolkit for Bee Frontier Edition (Bee / Bee Frontier) wearables"
 readme = "README.md"
 authors = [
     { name = "Open-Bee Contributors" },

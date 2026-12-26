@@ -1,11 +1,20 @@
 # Open-Bee
 
-**脱离官方云端的 Bee 随身硬件全链路本地开源方案**：包含 **iOS App**、**Android App**、**一键密钥提取工具**、以及**电脑端局域网无线同步 / 会议无损剥离 / 可插拔 ASR 转写与 AI 纪要服务**。
+**脱离官方云端的 Bee Frontier Edition（简称 Bee / Bee Frontier）随身硬件全链路本地开源方案**：包含 **iOS App**、**Android App**、**一键密钥提取工具**、以及**电脑端局域网无线同步 / 会议无损剥离 / 可插拔 ASR 转写与 AI 纪要服务**（同时兼容旧版 Bee 硬件）。
+
+> *Local-only, zero-cloud open-source companion (iOS & Android), LAN/Tailscale sync server, and BLE toolkit for **Bee Frontier Edition** (**Bee** / **Bee Frontier**, plus legacy Bee units).*
 
 > **免责声明 / Disclaimer**
-> 本项目为独立开源项目，与 Bee、Amazon 或其关联公司无任何隶属或合作关系。本项目仅用于你本人合法购买并拥有的硬件设备，旨在提供本地化、零云端依赖的离线录音与数据主权方案。硬件协议未公开且可能随固件变更，请自行评估风险；详细条款见 [`LICENSE`](./LICENSE)。
+> 本项目为独立开源项目，与 Bee、Amazon 或其关联公司无任何隶属或合作关系。本项目仅用于你本人合法购买并拥有的 **Bee Frontier Edition（Bee）** 硬件设备，旨在提供本地化、零云端依赖的离线录音与数据主权方案。硬件协议未公开且可能随固件变更，请自行评估风险；详细条款见 [`LICENSE`](./LICENSE)。
 >
 > 本仓库**不包含且永远不会包含**任何真实设备的配对密钥、个人音频或官方 App 安装包。
+
+---
+
+## 适用设备
+
+- **全名**：**Bee Frontier Edition**（亦常简称为 **Bee**、**Bee Frontier**）
+- **兼容性**：已在 **Bee Frontier Edition** 实机上完整验证（蓝牙广告厂商 ID `0xBEEF`，含 4.35V/4.37V 电池电压曲线、AAC 实时加密流、LED 亮度、码率与按键事件）；同时兼容旧版 Bee 硬件（`0xBEEE`）。
 
 ---
 
@@ -13,7 +22,7 @@
 
 - **100% 离线掌控音频（iOS + Android 原生双端）**
   - 原生 SwiftUI（iOS 17+）与 Jetpack Compose（Android 8+），双端核心交互与数据格式一致。
-  - 后台稳定保活连接 Bee（支持 Bee Frontier 与旧版硬件）、实时 AES-128-CTR 解密、无损 ADTS/AAC 分段落盘。
+  - 后台稳定保活连接 **Bee Frontier Edition（Bee / Bee Frontier）** 及旧版硬件、实时 AES-128-CTR 解密、无损 ADTS/AAC 分段落盘。
   - 内置端侧 **Silero VAD**（iOS CoreML / Android ONNX）精准过滤纯静音与环境底噪，保留真实人声波形。
   - 支持 **开始/暂停/结束会议** 独立标记、**一键/双击标重点**、**长按语音备忘**、**定时录音计划**、**硬件码率与 LED 亮度调节**、**30 天回收站**。
   - **支持 App 内直接导入或粘贴 `device_secrets.json`**，Android 可直接安装 APK，无需为个人密钥重新编译。
@@ -30,7 +39,7 @@
 ## 数据流向
 
 ```text
-Bee 硬件 ──(BLE AES-128-CTR)──▶ iOS / Android App（端侧解密 + Silero VAD + 会议/重点标记）
+Bee Frontier Edition (Bee) ──(BLE AES-128-CTR)──▶ iOS / Android App（端侧解密 + Silero VAD + 会议/重点标记）
                                          │
                              LAN mDNS / Tailscale HTTP
                                          ▼
